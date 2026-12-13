@@ -518,6 +518,7 @@ async function airlift() {
   // Gün seçimi
   for (let i = 1; i <= 7; i++) {
     const d = new Date(); d.setDate(d.getDate() + i);
+    if (d.getDay() === 2) continue; // salı yokum
     const name = d.toLocaleDateString('tr-TR', { weekday: 'long' });
     const date = d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
     const b = document.createElement('button'), t = document.createElement('small');
